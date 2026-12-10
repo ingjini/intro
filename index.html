@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 강사 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #F26B5B;
+    --coral-dark: #D9503F;
+    --peach: #FFB89A;
+    --peach-soft: #FFE3D6;
+    --cream: #FFF8F3;
+    --white: #FFFFFF;
+    --ink: #3D2B27;
+    --ink-soft: #7A625C;
+    --line: #F3D9CE;
+    --radius: 18px;
+    --shadow: 0 8px 24px rgba(242, 107, 91, 0.10);
+    --hand: 'Nanum Pen Script', cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 메뉴 ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 248, 243, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: var(--hand); font-size: 1.9rem; color: var(--coral); }
+  .menu { display: flex; gap: 28px; list-style: none; font-size: 0.95rem; font-weight: 500; }
+  .menu a { color: var(--ink-soft); transition: color .2s; }
+  .menu a:hover { color: var(--coral); }
+  .menu .cta a {
+    background: var(--coral); color: var(--white);
+    padding: 8px 18px; border-radius: 999px;
+  }
+  .menu .cta a:hover { background: var(--coral-dark); color: var(--white); }
+  .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--ink); cursor: pointer; }
+
+  /* ---------- 공통 섹션 ---------- */
+  section { padding: 96px 0; }
+  section:nth-of-type(even) { background: var(--white); }
+  .section-label {
+    font-family: var(--hand); font-size: 1.6rem; color: var(--coral);
+    display: block; margin-bottom: 4px;
+  }
+  h2 { font-size: 2rem; font-weight: 700; margin-bottom: 40px; }
+  .empty {
+    border: 2px dashed var(--line); border-radius: var(--radius);
+    padding: 40px 24px; text-align: center; color: var(--ink-soft);
+    background: var(--cream);
+  }
+  .empty .hand { font-family: var(--hand); font-size: 1.6rem; color: var(--coral); display: block; }
+
+  /* ---------- 홈 ---------- */
+  #home {
+    padding: 120px 0 110px;
+    background: linear-gradient(160deg, var(--peach-soft) 0%, var(--cream) 60%);
+    position: relative; overflow: hidden;
+  }
+  #home::after {
+    content: ""; position: absolute; right: -120px; top: -80px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,184,154,.55), transparent 70%);
+  }
+  .hero { position: relative; z-index: 1; display: flex; align-items: center; gap: 56px; }
+  .hero-text { flex: 1; }
+  .hero-hello { font-family: var(--hand); font-size: 2rem; color: var(--coral); }
+  .hero h1 { font-size: 2.6rem; line-height: 1.35; margin: 8px 0 20px; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--coral); }
+  .hero p { color: var(--ink-soft); font-size: 1.08rem; max-width: 520px; }
+  .hero-buttons { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 13px 28px; border-radius: 999px;
+    font-weight: 600; transition: transform .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--coral); color: var(--white); }
+  .btn-primary:hover { background: var(--coral-dark); }
+  .btn-outline { border: 2px solid var(--coral); color: var(--coral); background: var(--white); }
+  .hero-visual {
+    width: 260px; height: 260px; flex-shrink: 0; border-radius: 50%;
+    background: var(--white); box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: #FCF6F2; border: 6px solid var(--white);
+  }
+  .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- 소개 ---------- */
+  .about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
+  .philosophy {
+    background: var(--peach-soft); border-radius: var(--radius); padding: 36px 32px;
+    position: relative;
+  }
+  .philosophy::before {
+    content: "“"; position: absolute; top: -10px; left: 20px;
+    font-size: 5rem; color: var(--coral); font-family: Georgia, serif; line-height: 1;
+  }
+  .philosophy .quote { font-family: var(--hand); font-size: 2.1rem; line-height: 1.35; color: var(--ink); }
+  .philosophy .quote strong { color: var(--coral); font-weight: normal; }
+  .about-text p { margin-bottom: 16px; color: var(--ink-soft); }
+  .about-text p strong { color: var(--ink); }
+  .values { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .value {
+    background: var(--white); border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 18px; font-weight: 600; font-size: 0.95rem;
+  }
+  .value::before { content: "● "; color: var(--peach); }
+
+  /* ---------- 강의 분야 ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 14px; background: var(--peach-soft);
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px;
+  }
+  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .card p { color: var(--ink-soft); font-size: 0.95rem; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
+  .tag { font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+  .tag-교육기관·교직원 { background: #FFE3D6; color: #C2452F; }
+  .tag-초·중등학생 { background: #FFF0C7; color: #9A6B00; }
+  .tag-일반성인 { background: #FADDE6; color: #B13A62; }
+  .card-meta { margin-top: 14px; font-size: 0.85rem; color: var(--ink-soft); }
+
+  /* ---------- 강의 이력 ---------- */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px;
+    width: 2px; background: var(--peach);
+  }
+  .t-item { position: relative; margin-bottom: 24px; }
+  .t-item::before {
+    content: ""; position: absolute; left: -30px; top: 24px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--white); border: 3px solid var(--coral);
+  }
+  .t-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+  .section-intro {
+    max-width: 760px; margin: -16px 0 36px; color: var(--ink-soft); font-size: 1.02rem;
+    border-left: 4px solid var(--peach); padding-left: 18px;
+  }
+  .t-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .t-org { font-size: 0.88rem; font-weight: 600; color: var(--coral); }
+  .t-role {
+    font-size: 0.78rem; font-weight: 600; padding: 3px 12px; border-radius: 999px;
+    background: var(--peach-soft); color: var(--coral-dark);
+  }
+  .t-card h3 { font-size: 1.1rem; margin: 2px 0 4px; }
+  .t-card p { color: var(--ink-soft); font-size: 0.93rem; }
+
+  /* ---------- 강의 자료 / 활동 ---------- */
+  .material-type { font-size: 0.8rem; font-weight: 700; color: var(--coral); letter-spacing: .03em; }
+  .material-link { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--coral); }
+  .material-link:hover { text-decoration: underline; }
+
+  /* ---------- 문의 ---------- */
+  #contact { text-align: center; background: linear-gradient(180deg, var(--cream), var(--peach-soft)); }
+  #contact h2 { margin-bottom: 16px; }
+  .contact-sub { color: var(--ink-soft); margin-bottom: 36px; }
+  .contact-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .contact-email { margin-top: 20px; color: var(--ink-soft); font-size: 0.95rem; }
+
+  footer { text-align: center; padding: 28px 0; font-size: 0.85rem; color: var(--ink-soft); background: var(--peach-soft); }
+
+  /* ---------- 모바일 ---------- */
+  @media (max-width: 820px) {
+    .menu-toggle { display: block; }
+    .menu {
+      display: none; position: absolute; top: 64px; left: 0; right: 0;
+      flex-direction: column; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line);
+    }
+    .menu.open { display: flex; }
+    .menu li a { display: block; padding: 14px 24px; }
+    .menu .cta a { border-radius: 0; }
+    .hero { flex-direction: column-reverse; text-align: center; gap: 32px; }
+    .hero p { margin: 0 auto; }
+    .hero-buttons { justify-content: center; }
+    .hero-visual { width: 180px; height: 180px; }
+    .hero h1 { font-size: 2rem; }
+    .about { grid-template-columns: 1fr; gap: 32px; }
+    section { padding: 72px 0; }
+    h2 { font-size: 1.6rem; }
+  }
+
+  /* ---------- 인쇄 ---------- */
+  @media print {
+    header, .hero-buttons, .contact-buttons, #home::after { display: none !important; }
+    section { padding: 32px 0; break-inside: avoid; }
+    .card, .t-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ✏️ 여기만 수정하면 됩니다 (페이지 아래쪽 <script>의 CONFIG)
+     - 이름, 이메일, 구글폼 주소
+     - 강의 분야 / 강의 이력 / 강의 자료 목록
+     ============================================================ -->
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo" id="logo">김진희</a>
+    <button class="menu-toggle" aria-label="메뉴 열기" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+    <ul class="menu" onclick="this.classList.remove('open')">
+      <li><a href="#about">소개</a></li>
+      <li><a href="#courses">강의 분야</a></li>
+      <li><a href="#history">강의 이력</a></li>
+      <li><a href="#materials">강의 자료</a></li>
+      <li class="cta"><a href="#contact">문의</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- 1. 홈 -->
+<section id="home">
+  <div class="container hero">
+    <div class="hero-text">
+      <span class="hero-hello">안녕하세요, AI 강사 <span class="js-name">김진희</span>입니다</span>
+      <h1>AI가 답을 주는 시대,<br>저는 <em>생각하는 과정</em>을<br>가르칩니다.</h1>
+      <p>AI를 도구로 쓰는 법을 넘어, 스스로 묻고 판단하는 힘을 기르는 수업을 만듭니다.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">문의하기</a>
+        <a href="#courses" class="btn btn-outline">강의 분야 보기</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="data:image/webp;base64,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" alt="전구와 말풍선, 연필 일러스트">
+    </div>
+  </div>
+</section>
+
+<!-- 2. 소개 -->
+<section id="about">
+  <div class="container">
+    <span class="section-label">About</span>
+    <h2>소개</h2>
+    <div class="about">
+      <div class="philosophy">
+        <p class="quote">결과보다 <strong>과정</strong>을,<br>정답보다 <strong>사고의 힘</strong>을.</p>
+      </div>
+      <div class="about-text">
+        <p><strong>저는 배움과 창작을 연결하는 사람입니다.</strong></p>
+        <p>새로운 것을 배우고, 배운 것을 그림과 글, 이야기로 만들어 나눕니다. 요즘은 AI를 활용한 글쓰기·그림·이야기 만들기 수업을 하며, 어려워 보이는 기술을 누구나 재미있게 창작에 쓸 수 있도록 돕고 있습니다.</p>
+        <p>한 문장으로 소개하면 <strong>"계속 배우고, 만들고, 나누는 사람."</strong><br>저는 지금도 계속 <strong style="color:var(--coral)">ing</strong> 중입니다.</p>
+        <div class="values">
+          <span class="value">과정 중심</span>
+          <span class="value">사고력</span>
+          <span class="value">질문하는 힘</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 강의 분야 -->
+<section id="courses">
+  <div class="container">
+    <span class="section-label">Courses</span>
+    <h2>강의 분야</h2>
+    <div class="cards" id="course-list"></div>
+  </div>
+</section>
+
+<!-- 4. 강의 이력 -->
+<section id="history">
+  <div class="container">
+    <span class="section-label">History</span>
+    <h2>강의 이력</h2>
+    <div id="history-list"></div>
+  </div>
+</section>
+
+<!-- 5. 강의 자료 / 활동 -->
+<section id="materials">
+  <div class="container">
+    <span class="section-label">Materials</span>
+    <h2>강의 자료 · 활동</h2>
+    <div id="material-list"></div>
+  </div>
+</section>
+
+<!-- 6. 문의 -->
+<section id="contact">
+  <div class="container">
+    <span class="section-label">Contact</span>
+    <h2>강의 문의</h2>
+    <p class="contact-sub">기관 연수, 특강, 정규 수업 등 편하게 문의해 주세요.</p>
+    <div class="contact-buttons" id="contact-buttons"></div>
+    <p class="contact-email" id="contact-email"></p>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> <span class="js-name">김진희</span>. All rights reserved.
+</footer>
+
+<script>
+/* ============================================================
+   ✏️ CONFIG — 이 부분만 고치면 페이지 내용이 바뀝니다
+   ============================================================ */
+const CONFIG = {
+  name: "김진희",
+  email: "ingjini@gmail.com",
+
+  // 구글폼 주소를 넣으면 '문의 양식 작성' 버튼이 자동으로 나타납니다. 비워두면 숨겨집니다.
+  googleFormUrl: "",
+
+  // 강의 분야 — tags에는 "교육기관·교직원", "초·중등 학생", "일반 성인" 중 해당하는 것을 넣으세요.
+  // meta(시간·형태 등)는 필요할 때 추가하세요. 예: meta: "2시간 / 실습 포함"
+  courses: [
+    { icon: "🏫", title: "AI를 활용한 교육 콘텐츠 제작", desc: "생성형 AI를 활용하여 수업 자료, 이미지, 영상 및 학습 콘텐츠를 제작하고 실제 교육 현장에 적용하는 방법을 익힙니다.", tags: ["교육기관·교직원"] },
+    { icon: "🎨", title: "AI로 펼치는 상상력과 창의력", desc: "AI를 활용한 이야기 만들기, 그림, 음악, 영상 제작을 통해 자신의 생각을 창의적으로 표현하고 디지털 활용 능력을 키웁니다.", tags: ["초·중등 학생"] },
+    { icon: "☕", title: "AI와 함께하는 일상 속 창작", desc: "AI를 활용하여 글쓰기, 그림책, 이미지, 영상 등 자신만의 콘텐츠를 제작하고 일상생활에 활용하는 방법을 배웁니다.", tags: ["일반 성인"] },
+  ],
+
+  // 강의 이력 소개 문구 (이력 위에 표시)
+  historyIntro: "생성형 AI와 예술을 접목한 창작 교육 및 디지털 활용 교육에 참여해 왔습니다. 초등학생부터 일반 성인, 중장년, 어르신까지 다양한 연령층을 대상으로 교육한 경험이 있으며, 학습자의 눈높이에 맞춘 실습 중심의 교육을 지향합니다.",
+
+  // 강의 이력 — 아래 형식대로 추가하세요. year(연도)는 선택이며, 넣으면 기관명 앞에 표시됩니다.
+  // { year: "2026", org: "기관명", title: "강의명", desc: "교육 내용", role: "강사" },
+  history: [
+    { org: "사천 지역 교육 프로그램", title: "사천을 기억하는 방법", desc: "AI를 활용한 지역 이야기, 그림 및 엽서 제작", role: "강사" },
+    { org: "사천 지역 교육 프로그램", title: "내 안의 작가를 깨우는 AI의 질문", desc: "AI와 아날로그 글쓰기·그림을 접목한 나만의 책 만들기", role: "강사" },
+    { org: "디지털배움터 · 사천초등학교", title: "초등학생 대상 디지털 활용 교육", desc: "", role: "보조강사" },
+    { org: "디지털배움터 · 신중년센터", title: "중장년 대상 디지털 기기 및 서비스 활용 교육", desc: "", role: "강의 및 보조강사" },
+    { org: "디지털배움터 · 경로당", title: "어르신 대상 스마트폰 및 생활 속 디지털 활용 교육", desc: "", role: "강의 및 보조강사" },
+  ],
+
+  // 강의 자료 / 활동 — type 예: "교안", "칼럼", "영상", "창작", "활동". link는 없으면 "" 로 두세요.
+  // { type: "교안", title: "자료 제목", desc: "간단한 설명", link: "https://..." },
+  materials: [
+    { icon: "🖌️", type: "창작", title: "수채화 및 어반스케치 작품 활동", desc: "", link: "" },
+    { icon: "💌", type: "창작", title: "수채화 일러스트 기반 달력·엽서·굿즈 기획 및 제작", desc: "", link: "" },
+    { icon: "🎬", type: "AI 제작", title: "생성형 AI 활용 그림책, 음악, 애니메이션, 숏폼 영상 제작", desc: "", link: "" },
+    { icon: "💻", type: "AI 제작", title: "AI를 활용한 교육용 웹앱 및 학습 콘텐츠 제작", desc: "", link: "" },
+    { icon: "🧺", type: "활동", title: "진주여성새로일하기센터 공방 및 프리마켓 활동", desc: "", link: "" },
+  ],
+};
+
+/* ============================================================
+   아래는 화면을 그리는 코드입니다 (수정하지 않아도 됩니다)
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const empty = (msg) => `<div class="empty"><span class="hand">곧 업데이트됩니다</span>${msg}</div>`;
+
+$("logo").textContent = CONFIG.name;
+document.querySelectorAll(".js-name").forEach(el => el.textContent = CONFIG.name);
+$("year").textContent = new Date().getFullYear();
+
+// 강의 분야
+$("course-list").innerHTML = CONFIG.courses.length
+  ? CONFIG.courses.map(c => `
+    <div class="card">
+      <div class="card-icon">${esc(c.icon || "📘")}</div>
+      <h3>${esc(c.title)}</h3>
+      <p>${esc(c.desc)}</p>
+      ${c.meta ? `<div class="card-meta">${esc(c.meta)}</div>` : ""}
+      <div class="tags">${(c.tags || []).map(t => `<span class="tag tag-${esc(t.replace(/\s/g, ""))}">${esc(t)}</span>`).join("")}</div>
+    </div>`).join("")
+  : empty("강의 분야를 준비하고 있습니다.");
+if (!CONFIG.courses.length) $("course-list").classList.remove("cards");
+
+// 강의 이력
+$("history-list").innerHTML = (CONFIG.historyIntro ? `<p class="section-intro">${esc(CONFIG.historyIntro)}</p>` : "") +
+  (CONFIG.history.length
+  ? `<div class="timeline">${CONFIG.history.map(h => `
+    <div class="t-item"><div class="t-card">
+      <div class="t-head">
+        <span class="t-org">${h.year ? `${esc(h.year)} · ` : ""}${esc(h.org)}</span>
+        ${h.role ? `<span class="t-role">${esc(h.role)}</span>` : ""}
+      </div>
+      <h3>${esc(h.title)}</h3>
+      ${h.desc ? `<p>${esc(h.desc)}</p>` : ""}
+    </div></div>`).join("")}</div>`
+  : empty("강의 이력을 정리하고 있습니다."));
+
+// 강의 자료 / 활동
+$("material-list").innerHTML = CONFIG.materials.length
+  ? `<div class="cards">${CONFIG.materials.map(m => `
+    <div class="card">
+      ${m.icon ? `<div class="card-icon">${esc(m.icon)}</div>` : ""}
+      <span class="material-type">${esc(m.type)}</span>
+      <h3>${esc(m.title)}</h3>
+      ${m.desc ? `<p>${esc(m.desc)}</p>` : ""}
+      ${m.link ? `<a class="material-link" href="${esc(m.link)}" target="_blank" rel="noopener">자세히 보기 →</a>` : ""}
+    </div>`).join("")}</div>`
+  : empty("강의 자료와 활동 소식을 준비하고 있습니다.");
+
+// 문의
+let buttons = `<a class="btn btn-primary" href="mailto:${esc(CONFIG.email)}">이메일로 문의하기</a>`;
+if (CONFIG.googleFormUrl) {
+  buttons += `<a class="btn btn-outline" href="${esc(CONFIG.googleFormUrl)}" target="_blank" rel="noopener">문의 양식 작성</a>`;
+}
+$("contact-buttons").innerHTML = buttons;
+$("contact-email").textContent = CONFIG.email;
+</script>
+</body>
+</html>
